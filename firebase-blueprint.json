@@ -1,0 +1,319 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "CMS-controlled site copy, emergency hotline, alert banner, and fundraising goals.",
+      "type": "object",
+      "properties": {
+        "siteName": { "type": "string", "maxLength": 80 },
+        "heroHeadline": { "type": "string", "maxLength": 160 },
+        "heroSubheadline": { "type": "string", "maxLength": 400 },
+        "missionStatement": { "type": "string", "maxLength": 1200 },
+        "emergencyHotline": { "type": "string", "maxLength": 40 },
+        "alertBannerText": { "type": "string", "maxLength": 240 },
+        "alertBannerActive": { "type": "boolean" },
+        "donationGoalBdt": { "type": "number" },
+        "smsGatewayMode": { "type": "string", "enum": ["live_custom_gateway", "gateway_preview"] },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["siteName", "heroHeadline", "heroSubheadline", "missionStatement", "emergencyHotline", "alertBannerText", "alertBannerActive", "donationGoalBdt", "smsGatewayMode", "updatedBy", "updatedAt"]
+    },
+    "PortalProfile": {
+      "title": "PortalProfile",
+      "description": "Registered Nodi Rokkha portal user account with optional district/division volunteer enrollment and admin approval status.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 160 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phoneNumber": { "type": "string", "maxLength": 24, "pattern": "^\\+?[0-9\\-\\s]{8,20}$" },
+        "division": { "type": "string", "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 80 },
+        "wantsToVolunteer": { "type": "boolean" },
+        "volunteerRole": { "type": "string", "maxLength": 80 },
+        "nidNumber": { "type": "string", "maxLength": 24 },
+        "volunteerStatus": { "type": "string", "enum": ["none", "pending", "approved", "rejected"] },
+        "adminNotes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "fullName", "phoneNumber", "division", "district", "wantsToVolunteer", "volunteerRole", "volunteerStatus", "createdAt", "updatedAt"]
+    },
+    "PortalNotification": {
+      "title": "PortalNotification",
+      "description": "In-portal approval notifications delivered to registered volunteers and community helpers.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["volunteer_approval", "citizen_approval", "system_notice"] },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "title", "message", "category", "isRead", "createdAt"]
+    },
+    "ErosionZone": {
+      "title": "ErosionZone",
+      "description": "Bangladesh riverbank erosion zone with historical/forecast timeframe, condition assessment, Sentinel-2 / hybrid risk scores, and coordinates.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "district": { "type": "string", "maxLength": 80 },
+        "upazila": { "type": "string", "maxLength": 80 },
+        "riverName": { "type": "string", "maxLength": 60 },
+        "timeframe": { "type": "string", "maxLength": 80 },
+        "conditionSummary": { "type": "string", "maxLength": 1000 },
+        "severity": { "type": "string", "enum": ["critical", "high", "moderate", "monitored"] },
+        "physicalScore": { "type": "number" },
+        "mlRiskScore": { "type": "number" },
+        "hybridScore": { "type": "number" },
+        "safetyOverride": { "type": "boolean" },
+        "hectaresAtRisk": { "type": "number" },
+        "affectedFamilies": { "type": "number" },
+        "infrastructureNotes": { "type": "string", "maxLength": 300 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "satellitePassDate": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "district", "upazila", "riverName", "timeframe", "conditionSummary", "severity", "physicalScore", "mlRiskScore", "hybridScore", "safetyOverride", "hectaresAtRisk", "affectedFamilies", "infrastructureNotes", "latitude", "longitude", "satellitePassDate", "updatedAt"]
+    },
+    "CitizenRegistration": {
+      "title": "CitizenRegistration",
+      "description": "Riverside resident registration (submitted directly or on behalf of residents without email/internet) with phone number, NID verification, occupation, and admin approval gate.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "registeredByName": { "type": "string", "maxLength": 120 },
+        "relationshipNote": { "type": "string", "maxLength": 80 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phoneNumber": { "type": "string", "maxLength": 24, "pattern": "^\\+?[0-9\\-\\s]{8,20}$" },
+        "nidNumber": { "type": "string", "maxLength": 24, "pattern": "^[0-9]{10,17}$" },
+        "occupation": { "type": "string", "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 80 },
+        "unionName": { "type": "string", "maxLength": 100 },
+        "householdSize": { "type": "number" },
+        "zoneId": { "type": "string", "maxLength": 128 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNotes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "registeredByName", "relationshipNote", "fullName", "phoneNumber", "nidNumber", "occupation", "district", "unionName", "householdSize", "zoneId", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "Donation": {
+      "title": "Donation",
+      "description": "Verified relief donation record with payment receipt reference and real-time disbursement status.",
+      "type": "object",
+      "properties": {
+        "donorUid": { "type": "string", "maxLength": 128 },
+        "donorDisplayName": { "type": "string", "maxLength": 80 },
+        "amountBdt": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["bKash", "Nagad", "Card", "Bank"] },
+        "purposeCategory": { "type": "string", "enum": ["Emergency Food", "Shelter & Boat Evacuation", "Sandbag Embankment", "Livestock Relocation", "Medical Aid"] },
+        "targetDistrict": { "type": "string", "maxLength": 80 },
+        "receiptRef": { "type": "string", "maxLength": 64 },
+        "paymentSignature": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["completed", "allocated", "delivered"] },
+        "allocationNote": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["donorUid", "donorDisplayName", "amountBdt", "paymentMethod", "purposeCategory", "targetDistrict", "receiptRef", "paymentSignature", "status", "createdAt", "updatedAt"]
+    },
+    "ImpactMilestone": {
+      "title": "ImpactMilestone",
+      "description": "Real-time tracked relief disbursement milestone verified on the ground.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "district": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 80 },
+        "amountDisbursedBdt": { "type": "number" },
+        "familiesAssisted": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 600 },
+        "loggedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "district", "category", "amountDisbursedBdt", "familiesAssisted", "summary", "loggedAt"]
+    },
+    "CommunityEvent": {
+      "title": "CommunityEvent",
+      "description": "Community preparedness and volunteer mobilization event.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 140 },
+        "district": { "type": "string", "maxLength": 80 },
+        "location": { "type": "string", "maxLength": 160 },
+        "eventDate": { "type": "string", "maxLength": 40 },
+        "category": { "type": "string", "enum": ["Sandbagging", "Evacuation Drill", "Relief Camp", "Awareness"] },
+        "description": { "type": "string", "maxLength": 800 },
+        "capacity": { "type": "number" },
+        "registeredCount": { "type": "number" },
+        "status": { "type": "string", "enum": ["upcoming", "ongoing", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "district", "location", "eventDate", "category", "description", "capacity", "registeredCount", "status", "createdAt"]
+    },
+    "EventVolunteer": {
+      "title": "EventVolunteer",
+      "description": "Volunteer sign-up for a specific community event.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phoneNumber": { "type": "string", "maxLength": 24, "pattern": "^\\+?[0-9\\-\\s]{8,20}$" },
+        "rolePreference": { "type": "string", "maxLength": 80 },
+        "attendanceStatus": { "type": "string", "enum": ["registered", "checked_in", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "eventId", "fullName", "phoneNumber", "rolePreference", "attendanceStatus", "createdAt"]
+    },
+    "AlertLog": {
+      "title": "AlertLog",
+      "description": "LLM-generated early warning SMS advisory dispatched to verified riverside residents.",
+      "type": "object",
+      "properties": {
+        "zoneId": { "type": "string", "maxLength": 128 },
+        "zoneName": { "type": "string", "maxLength": 120 },
+        "severity": { "type": "string", "enum": ["critical", "high", "moderate"] },
+        "banglaMessage": { "type": "string", "maxLength": 600 },
+        "englishSummary": { "type": "string", "maxLength": 600 },
+        "recipientCount": { "type": "number" },
+        "deliveryMode": { "type": "string", "enum": ["custom_gateway", "gateway_preview"] },
+        "aiModel": { "type": "string", "maxLength": 60 },
+        "sentBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["zoneId", "zoneName", "severity", "banglaMessage", "englishSummary", "recipientCount", "deliveryMode", "aiModel", "sentBy", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Nodi Rokkha administrator account.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin", "superadmin"] },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "addedAt"]
+    },
+    "SituationReport": {
+      "title": "SituationReport",
+      "description": "Publicly submitted contact message and riverbank situation report (no login required) with optional photo URLs.",
+      "type": "object",
+      "properties": {
+        "reporterName": { "type": "string", "maxLength": 120 },
+        "phoneOrContact": { "type": "string", "maxLength": 80 },
+        "district": { "type": "string", "maxLength": 80 },
+        "upazilaOrUnion": { "type": "string", "maxLength": 120 },
+        "riverName": { "type": "string", "maxLength": 60 },
+        "situationType": { "type": "string", "enum": ["Active Riverbank Collapse", "Rising Water / Flood Threat", "Embankment Crack / Breach", "School / Mosque / Clinic at Risk", "Need Boat Evacuation / Relief", "Other"] },
+        "urgency": { "type": "string", "enum": ["emergency", "urgent", "observation"] },
+        "description": { "type": "string", "maxLength": 2000 },
+        "imageUrls": { "type": "array" },
+        "status": { "type": "string", "enum": ["new", "reviewing", "dispatched", "resolved"] },
+        "adminNotes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterName", "phoneOrContact", "district", "upazilaOrUnion", "riverName", "situationType", "urgency", "description", "imageUrls", "status", "createdAt", "updatedAt"]
+    },
+    "RiverCondition": {
+      "title": "RiverCondition",
+      "description": "Daily river condition post (text and/or photos) submitted by registered verified users and published publicly only after admin approval.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "riverName": { "type": "string", "maxLength": 60 },
+        "district": { "type": "string", "maxLength": 80 },
+        "locationNote": { "type": "string", "maxLength": 160 },
+        "conditionStatus": { "type": "string", "enum": ["Normal", "Rising Water", "Moderate Erosion", "Severe Erosion", "Flooding", "Safe / Receding"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "content": { "type": "string", "maxLength": 2000 },
+        "imageUrls": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNotes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "riverName", "district", "locationNote", "conditionStatus", "title", "content", "imageUrls", "status", "createdAt", "updatedAt"]
+    },
+    "CommunitySuggestion": {
+      "title": "CommunitySuggestion",
+      "description": "Community-submitted prevention idea from the Prevention & Solutions page; insert-only for public and strictly admin-only read/review.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "location": { "type": "string", "maxLength": 120 },
+        "idea": { "type": "string", "maxLength": 1000 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "adminNotes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "location", "idea", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/site_config/{configId}": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Global CMS site configuration document (main)."
+    },
+    "/portal_profiles/{uid}": {
+      "schema": { "$ref": "#/entities/PortalProfile" },
+      "description": "Registered portal user profiles and district volunteer applications."
+    },
+    "/portal_notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/PortalNotification" },
+      "description": "In-portal approval notifications for users and volunteers."
+    },
+    "/erosion_zones/{zoneId}": {
+      "schema": { "$ref": "#/entities/ErosionZone" },
+      "description": "Bangladesh riverbank erosion zones and historical/forecast telemetry."
+    },
+    "/citizen_registrations/{citizenId}": {
+      "schema": { "$ref": "#/entities/CitizenRegistration" },
+      "description": "Resident registrations with NID, phone number, occupation, helper attribution, and verification status."
+    },
+    "/donations/{donationId}": {
+      "schema": { "$ref": "#/entities/Donation" },
+      "description": "Verified relief donations with real-time impact status."
+    },
+    "/impact_milestones/{milestoneId}": {
+      "schema": { "$ref": "#/entities/ImpactMilestone" },
+      "description": "Ground-verified relief deployment milestones."
+    },
+    "/community_events/{eventId}": {
+      "schema": { "$ref": "#/entities/CommunityEvent" },
+      "description": "Community preparedness and volunteer mobilization events."
+    },
+    "/community_events/{eventId}/volunteers/{volunteerId}": {
+      "schema": { "$ref": "#/entities/EventVolunteer" },
+      "description": "Registered volunteers for each community event."
+    },
+    "/alert_logs/{alertId}": {
+      "schema": { "$ref": "#/entities/AlertLog" },
+      "description": "Dispatched LLM early warning advisories."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Administrator registry."
+    },
+    "/situation_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SituationReport" },
+      "description": "Public contact and riverbank situation reports with optional uploaded photo references."
+    },
+    "/river_conditions/{postId}": {
+      "schema": { "$ref": "#/entities/RiverCondition" },
+      "description": "Daily River Condition community posts submitted by verified registered users; publicly visible only when approved by admin."
+    },
+    "/community_suggestions/{suggestionId}": {
+      "schema": { "$ref": "#/entities/CommunitySuggestion" },
+      "description": "Community prevention suggestions; insert-only for public and read/review restricted to admins."
+    }
+  }
+}

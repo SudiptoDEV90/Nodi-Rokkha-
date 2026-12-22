@@ -1,0 +1,630 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'sudiptomondal708@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // Entity validators
+    function isValidSiteConfig(data) {
+      return data.keys().hasAll([
+        'siteName', 'heroHeadline', 'heroSubheadline', 'missionStatement',
+        'emergencyHotline', 'alertBannerText', 'alertBannerActive',
+        'donationGoalBdt', 'smsGatewayMode', 'updatedBy', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'siteName', 'heroHeadline', 'heroSubheadline', 'missionStatement',
+        'emergencyHotline', 'alertBannerText', 'alertBannerActive',
+        'donationGoalBdt', 'smsGatewayMode', 'updatedBy', 'updatedAt'
+      ])
+      && data.siteName is string && data.siteName.size() >= 2 && data.siteName.size() <= 80
+      && data.heroHeadline is string && data.heroHeadline.size() >= 4 && data.heroHeadline.size() <= 160
+      && data.heroSubheadline is string && data.heroSubheadline.size() >= 4 && data.heroSubheadline.size() <= 400
+      && data.missionStatement is string && data.missionStatement.size() >= 10 && data.missionStatement.size() <= 1200
+      && data.emergencyHotline is string && data.emergencyHotline.size() >= 3 && data.emergencyHotline.size() <= 40
+      && data.alertBannerText is string && data.alertBannerText.size() <= 240
+      && data.alertBannerActive is bool
+      && data.donationGoalBdt is number && data.donationGoalBdt > 0 && data.donationGoalBdt <= 1000000000
+      && data.smsGatewayMode in ['live_custom_gateway', 'gateway_preview']
+      && data.updatedBy is string && data.updatedBy.size() >= 1 && data.updatedBy.size() <= 128
+      && data.updatedAt == request.time;
+    }
+
+    function isValidPortalProfile(data) {
+      return data.keys().hasAll([
+        'uid', 'email', 'fullName', 'phoneNumber', 'division', 'district',
+        'wantsToVolunteer', 'volunteerRole', 'volunteerStatus', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'email', 'fullName', 'phoneNumber', 'division', 'district',
+        'wantsToVolunteer', 'volunteerRole', 'nidNumber', 'volunteerStatus',
+        'adminNotes', 'createdAt', 'updatedAt'
+      ])
+      && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+      && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+      && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+      && data.phoneNumber is string && data.phoneNumber.size() >= 8 && data.phoneNumber.size() <= 24
+      && data.phoneNumber.matches('^\\+?[0-9\\-\\s]{8,20}$')
+      && data.division is string && data.division.size() >= 2 && data.division.size() <= 80
+      && data.district is string && data.district.size() >= 2 && data.district.size() <= 80
+      && data.wantsToVolunteer is bool
+      && data.volunteerRole is string && data.volunteerRole.size() <= 80
+      && (!('nidNumber' in data) || (data.nidNumber is string && data.nidNumber.size() <= 24))
+      && data.volunteerStatus in ['none', 'pending', 'approved', 'rejected']
+      && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 300))
+      && data.updatedAt == request.time;
+    }
+
+    function isValidPortalNotification(data) {
+      return data.keys().hasAll([
+        'recipientUid', 'title', 'message', 'category', 'isRead', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'recipientUid', 'title', 'message', 'category', 'isRead', 'createdAt'
+      ])
+      && data.recipientUid is string && data.recipientUid.size() >= 1 && data.recipientUid.size() <= 128
+      && data.title is string && data.title.size() >= 2 && data.title.size() <= 160
+      && data.message is string && data.message.size() >= 2 && data.message.size() <= 500
+      && data.category in ['volunteer_approval', 'citizen_approval', 'system_notice']
+      && data.isRead is bool;
+    }
+
+    function isValidErosionZone(data) {
+      return data.keys().hasAll([
+        'name', 'district', 'upazila', 'riverName', 'timeframe', 'conditionSummary',
+        'severity', 'physicalScore', 'mlRiskScore', 'hybridScore', 'safetyOverride',
+        'hectaresAtRisk', 'affectedFamilies', 'infrastructureNotes', 'latitude',
+        'longitude', 'satellitePassDate', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'name', 'district', 'upazila', 'riverName', 'timeframe', 'conditionSummary',
+        'severity', 'physicalScore', 'mlRiskScore', 'hybridScore', 'safetyOverride',
+        'hectaresAtRisk', 'affectedFamilies', 'infrastructureNotes', 'latitude',
+        'longitude', 'satellitePassDate', 'updatedAt'
+      ])
+      && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+      && data.district is string && data.district.size() >= 2 && data.district.size() <= 80
+      && data.upazila is string && data.upazila.size() >= 2 && data.upazila.size() <= 80
+      && data.riverName is string && data.riverName.size() >= 2 && data.riverName.size() <= 60
+      && data.timeframe is string && data.timeframe.size() >= 2 && data.timeframe.size() <= 80
+      && data.conditionSummary is string && data.conditionSummary.size() >= 5 && data.conditionSummary.size() <= 1000
+      && data.severity in ['critical', 'high', 'moderate', 'monitored']
+      && data.physicalScore is number && data.physicalScore >= 0 && data.physicalScore <= 100
+      && data.mlRiskScore is number && data.mlRiskScore >= 0 && data.mlRiskScore <= 100
+      && data.hybridScore is number && data.hybridScore >= 0 && data.hybridScore <= 100
+      && data.safetyOverride is bool
+      && data.hectaresAtRisk is number && data.hectaresAtRisk >= 0 && data.hectaresAtRisk <= 1000000
+      && data.affectedFamilies is number && data.affectedFamilies >= 0 && data.affectedFamilies <= 10000000
+      && data.infrastructureNotes is string && data.infrastructureNotes.size() <= 300
+      && data.latitude is number && data.latitude >= 20 && data.latitude <= 27
+      && data.longitude is number && data.longitude >= 88 && data.longitude <= 93
+      && data.satellitePassDate is string && data.satellitePassDate.size() >= 4 && data.satellitePassDate.size() <= 40
+      && data.updatedAt == request.time;
+    }
+
+    function isValidCitizenRegistration(data) {
+      return data.keys().hasAll([
+        'uid', 'registeredByName', 'relationshipNote', 'fullName', 'phoneNumber',
+        'nidNumber', 'occupation', 'district', 'unionName', 'householdSize',
+        'zoneId', 'verificationStatus', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'registeredByName', 'relationshipNote', 'fullName', 'phoneNumber',
+        'nidNumber', 'occupation', 'district', 'unionName', 'householdSize',
+        'zoneId', 'verificationStatus', 'adminNotes', 'createdAt', 'updatedAt'
+      ])
+      && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+      && data.registeredByName is string && data.registeredByName.size() >= 1 && data.registeredByName.size() <= 120
+      && data.relationshipNote is string && data.relationshipNote.size() >= 1 && data.relationshipNote.size() <= 80
+      && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+      && data.phoneNumber is string && data.phoneNumber.size() >= 8 && data.phoneNumber.size() <= 24
+      && data.phoneNumber.matches('^\\+?[0-9\\-\\s]{8,20}$')
+      && data.nidNumber is string && data.nidNumber.size() >= 10 && data.nidNumber.size() <= 24
+      && data.nidNumber.matches('^[0-9]{10,17}$')
+      && data.occupation is string && data.occupation.size() >= 2 && data.occupation.size() <= 80
+      && data.district is string && data.district.size() >= 2 && data.district.size() <= 80
+      && data.unionName is string && data.unionName.size() >= 2 && data.unionName.size() <= 100
+      && data.householdSize is number && data.householdSize >= 1 && data.householdSize <= 50
+      && data.zoneId is string && data.zoneId.size() >= 1 && data.zoneId.size() <= 128
+      && data.verificationStatus in ['pending', 'approved', 'rejected']
+      && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 300))
+      && data.updatedAt == request.time;
+    }
+
+    function isValidDonation(data) {
+      return data.keys().hasAll([
+        'donorUid', 'donorDisplayName', 'amountBdt', 'paymentMethod',
+        'purposeCategory', 'targetDistrict', 'receiptRef', 'paymentSignature',
+        'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'donorUid', 'donorDisplayName', 'amountBdt', 'paymentMethod',
+        'purposeCategory', 'targetDistrict', 'receiptRef', 'paymentSignature',
+        'status', 'allocationNote', 'createdAt', 'updatedAt'
+      ])
+      && data.donorUid is string && data.donorUid.size() >= 1 && data.donorUid.size() <= 128
+      && data.donorDisplayName is string && data.donorDisplayName.size() >= 2 && data.donorDisplayName.size() <= 80
+      && data.amountBdt is number && data.amountBdt >= 10 && data.amountBdt <= 50000000
+      && data.paymentMethod in ['bKash', 'Nagad', 'Card', 'Bank']
+      && data.purposeCategory in [
+        'Emergency Food', 'Shelter & Boat Evacuation', 'Sandbag Embankment',
+        'Livestock Relocation', 'Medical Aid'
+      ]
+      && data.targetDistrict is string && data.targetDistrict.size() >= 2 && data.targetDistrict.size() <= 80
+      && data.receiptRef is string && data.receiptRef.size() >= 6 && data.receiptRef.size() <= 64
+      && data.receiptRef.matches('^NRBD-[A-Z0-9]{4,20}-[A-F0-9]{6}$')
+      && data.paymentSignature is string && data.paymentSignature.size() == 64
+      && data.paymentSignature.matches('^[a-f0-9]{64}$')
+      && data.status in ['completed', 'allocated', 'delivered']
+      && (!('allocationNote' in data) || (data.allocationNote is string && data.allocationNote.size() <= 300))
+      && data.updatedAt == request.time;
+    }
+
+    function isValidImpactMilestone(data) {
+      return data.keys().hasAll([
+        'title', 'district', 'category', 'amountDisbursedBdt', 'familiesAssisted', 'summary', 'loggedAt'
+      ])
+      && data.keys().hasOnly([
+        'title', 'district', 'category', 'amountDisbursedBdt', 'familiesAssisted', 'summary', 'loggedAt'
+      ])
+      && data.title is string && data.title.size() >= 3 && data.title.size() <= 160
+      && data.district is string && data.district.size() >= 2 && data.district.size() <= 80
+      && data.category is string && data.category.size() >= 2 && data.category.size() <= 80
+      && data.amountDisbursedBdt is number && data.amountDisbursedBdt >= 0 && data.amountDisbursedBdt <= 100000000
+      && data.familiesAssisted is number && data.familiesAssisted >= 0 && data.familiesAssisted <= 1000000
+      && data.summary is string && data.summary.size() >= 5 && data.summary.size() <= 600
+      && data.loggedAt == request.time;
+    }
+
+    function isValidCommunityEvent(data) {
+      return data.keys().hasAll([
+        'title', 'district', 'location', 'eventDate', 'category',
+        'description', 'capacity', 'registeredCount', 'status', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'title', 'district', 'location', 'eventDate', 'category',
+        'description', 'capacity', 'registeredCount', 'status', 'createdAt'
+      ])
+      && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+      && data.district is string && data.district.size() >= 2 && data.district.size() <= 80
+      && data.location is string && data.location.size() >= 3 && data.location.size() <= 160
+      && data.eventDate is string && data.eventDate.size() >= 4 && data.eventDate.size() <= 40
+      && data.category in ['Sandbagging', 'Evacuation Drill', 'Relief Camp', 'Awareness']
+      && data.description is string && data.description.size() >= 5 && data.description.size() <= 800
+      && data.capacity is number && data.capacity >= 1 && data.capacity <= 10000
+      && data.registeredCount is number && data.registeredCount >= 0 && data.registeredCount <= data.capacity
+      && data.status in ['upcoming', 'ongoing', 'completed'];
+    }
+
+    function isValidEventVolunteer(data) {
+      return data.keys().hasAll([
+        'uid', 'eventId', 'fullName', 'phoneNumber', 'rolePreference', 'attendanceStatus', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'uid', 'eventId', 'fullName', 'phoneNumber', 'rolePreference', 'attendanceStatus', 'createdAt'
+      ])
+      && data.uid is string && data.uid.size() >= 1 && data.uid.size() <= 128
+      && data.eventId is string && data.eventId.size() >= 1 && data.eventId.size() <= 128
+      && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 120
+      && data.phoneNumber is string && data.phoneNumber.size() >= 8 && data.phoneNumber.size() <= 24
+      && data.phoneNumber.matches('^\\+?[0-9\\-\\s]{8,20}$')
+      && data.rolePreference is string && data.rolePreference.size() >= 2 && data.rolePreference.size() <= 80
+      && data.attendanceStatus in ['registered', 'checked_in', 'completed']
+      && data.createdAt == request.time;
+    }
+
+    function isValidAlertLog(data) {
+      return data.keys().hasAll([
+        'zoneId', 'zoneName', 'severity', 'banglaMessage', 'englishSummary',
+        'recipientCount', 'deliveryMode', 'aiModel', 'sentBy', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'zoneId', 'zoneName', 'severity', 'banglaMessage', 'englishSummary',
+        'recipientCount', 'deliveryMode', 'aiModel', 'sentBy', 'createdAt'
+      ])
+      && data.zoneId is string && data.zoneId.size() >= 1 && data.zoneId.size() <= 128
+      && data.zoneName is string && data.zoneName.size() >= 2 && data.zoneName.size() <= 120
+      && data.severity in ['critical', 'high', 'moderate']
+      && data.banglaMessage is string && data.banglaMessage.size() >= 5 && data.banglaMessage.size() <= 600
+      && data.englishSummary is string && data.englishSummary.size() >= 5 && data.englishSummary.size() <= 600
+      && data.recipientCount is number && data.recipientCount >= 0 && data.recipientCount <= 1000000
+      && data.deliveryMode in ['custom_gateway', 'gateway_preview']
+      && data.aiModel is string && data.aiModel.size() >= 2 && data.aiModel.size() <= 60
+      && data.sentBy is string && data.sentBy.size() >= 1 && data.sentBy.size() <= 128
+      && data.createdAt == request.time;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'addedAt'])
+      && data.keys().hasOnly(['email', 'role', 'addedAt'])
+      && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+      && data.role in ['admin', 'superadmin']
+      && data.addedAt == request.time;
+    }
+
+    function isValidSituationReport(data) {
+      return data.keys().hasAll([
+        'reporterName', 'phoneOrContact', 'district', 'upazilaOrUnion', 'riverName',
+        'situationType', 'urgency', 'description', 'imageUrls', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'reporterName', 'phoneOrContact', 'district', 'upazilaOrUnion', 'riverName',
+        'situationType', 'urgency', 'description', 'imageUrls', 'status', 'adminNotes',
+        'createdAt', 'updatedAt'
+      ])
+      && data.reporterName is string && data.reporterName.size() >= 2 && data.reporterName.size() <= 120
+      && data.phoneOrContact is string && data.phoneOrContact.size() >= 2 && data.phoneOrContact.size() <= 80
+      && data.district is string && data.district.size() >= 2 && data.district.size() <= 80
+      && data.upazilaOrUnion is string && data.upazilaOrUnion.size() >= 2 && data.upazilaOrUnion.size() <= 120
+      && data.riverName is string && data.riverName.size() >= 2 && data.riverName.size() <= 60
+      && data.situationType in [
+        'Active Riverbank Collapse',
+        'Rising Water / Flood Threat',
+        'Embankment Crack / Breach',
+        'School / Mosque / Clinic at Risk',
+        'Need Boat Evacuation / Relief',
+        'Other'
+      ]
+      && data.urgency in ['emergency', 'urgent', 'observation']
+      && data.description is string && data.description.size() >= 10 && data.description.size() <= 2000
+      && data.imageUrls is list
+      && data.imageUrls.size() <= 3
+      && (data.imageUrls.size() == 0 || (data.imageUrls[0] is string && data.imageUrls[0].matches('^/api/contact/images/[a-zA-Z0-9_\\-]+\\.(jpg|png|webp)$')))
+      && (data.imageUrls.size() <= 1 || (data.imageUrls[1] is string && data.imageUrls[1].matches('^/api/contact/images/[a-zA-Z0-9_\\-]+\\.(jpg|png|webp)$')))
+      && (data.imageUrls.size() <= 2 || (data.imageUrls[2] is string && data.imageUrls[2].matches('^/api/contact/images/[a-zA-Z0-9_\\-]+\\.(jpg|png|webp)$')))
+      && data.status in ['new', 'reviewing', 'dispatched', 'resolved']
+      && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 300))
+      && data.updatedAt == request.time;
+    }
+
+    function isValidRiverCondition(data) {
+      return data.keys().hasAll([
+        'authorUid', 'authorName', 'riverName', 'district', 'locationNote',
+        'conditionStatus', 'title', 'content', 'imageUrls', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'authorUid', 'authorName', 'riverName', 'district', 'locationNote',
+        'conditionStatus', 'title', 'content', 'imageUrls', 'status', 'adminNotes',
+        'createdAt', 'updatedAt'
+      ])
+      && data.authorUid is string && data.authorUid.size() >= 1 && data.authorUid.size() <= 128
+      && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 120
+      && data.riverName is string && data.riverName.size() >= 2 && data.riverName.size() <= 60
+      && data.district is string && data.district.size() >= 2 && data.district.size() <= 80
+      && data.locationNote is string && data.locationNote.size() >= 2 && data.locationNote.size() <= 160
+      && data.conditionStatus in [
+        'Normal',
+        'Rising Water',
+        'Moderate Erosion',
+        'Severe Erosion',
+        'Flooding',
+        'Safe / Receding'
+      ]
+      && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+      && data.content is string && data.content.size() >= 5 && data.content.size() <= 2000
+      && data.imageUrls is list
+      && data.imageUrls.size() <= 4
+      && (data.imageUrls.size() == 0 || (data.imageUrls[0] is string && data.imageUrls[0].matches('^/api/river-conditions/images/[a-zA-Z0-9_\\-]+\\.(jpg|png|webp)$')))
+      && (data.imageUrls.size() <= 1 || (data.imageUrls[1] is string && data.imageUrls[1].matches('^/api/river-conditions/images/[a-zA-Z0-9_\\-]+\\.(jpg|png|webp)$')))
+      && (data.imageUrls.size() <= 2 || (data.imageUrls[2] is string && data.imageUrls[2].matches('^/api/river-conditions/images/[a-zA-Z0-9_\\-]+\\.(jpg|png|webp)$')))
+      && (data.imageUrls.size() <= 3 || (data.imageUrls[3] is string && data.imageUrls[3].matches('^/api/river-conditions/images/[a-zA-Z0-9_\\-]+\\.(jpg|png|webp)$')))
+      && data.status in ['pending', 'approved', 'rejected']
+      && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 300))
+      && data.updatedAt == request.time;
+    }
+
+    function isValidCommunitySuggestion(data) {
+      return data.keys().hasAll(['name', 'location', 'idea', 'status', 'createdAt', 'updatedAt'])
+      && data.keys().hasOnly(['name', 'location', 'idea', 'status', 'adminNotes', 'createdAt', 'updatedAt'])
+      && data.name is string && data.name.size() <= 100
+      && data.location is string && data.location.size() <= 120
+      && data.idea is string && data.idea.size() >= 20 && data.idea.size() <= 1000
+      && data.status in ['pending', 'approved', 'rejected']
+      && (!('adminNotes' in data) || (data.adminNotes is string && data.adminNotes.size() <= 300))
+      && data.updatedAt == request.time;
+    }
+
+    // 1. Site Config (Public read, Admin write)
+    match /site_config/{configId} {
+      allow get: if isValidId(configId);
+      allow list: if true;
+      allow create, update: if isValidId(configId) && isAdmin() && isValidSiteConfig(incoming());
+      allow delete: if isValidId(configId) && isAdmin();
+    }
+
+    // 2. Portal Profiles (PII isolated to owner or Admin)
+    match /portal_profiles/{uid} {
+      allow get: if isValidId(uid) && isVerifiedUser() && (uid == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow create: if isValidId(uid)
+        && isVerifiedUser()
+        && uid == request.auth.uid
+        && isValidPortalProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().volunteerStatus in ['none', 'pending'];
+      allow update: if isValidId(uid)
+        && isVerifiedUser()
+        && isValidPortalProfile(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().uid == existing().uid
+        && (
+          isAdmin() ||
+          (
+            uid == request.auth.uid
+            && incoming().volunteerStatus in ['none', 'pending']
+            && existing().volunteerStatus != 'approved'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'phoneNumber', 'division', 'district',
+              'wantsToVolunteer', 'volunteerRole', 'nidNumber', 'volunteerStatus', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // 3. Portal Notifications (Owner read/mark-read, Admin create/delete)
+    match /portal_notifications/{notificationId} {
+      allow get: if isValidId(notificationId) && isVerifiedUser() && (
+        existing().recipientUid == request.auth.uid || isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        resource.data.recipientUid == request.auth.uid || isAdmin()
+      );
+      allow create: if isValidId(notificationId)
+        && isAdmin()
+        && isValidPortalNotification(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(notificationId)
+        && isVerifiedUser()
+        && isValidPortalNotification(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().recipientUid == existing().recipientUid
+        && existing().recipientUid == request.auth.uid
+        && incoming().diff(existing()).affectedKeys().hasOnly(['isRead']);
+      allow delete: if isValidId(notificationId) && isVerifiedUser() && (
+        existing().recipientUid == request.auth.uid || isAdmin()
+      );
+    }
+
+    // 4. Erosion Zones (Public observatory read, Admin write)
+    match /erosion_zones/{zoneId} {
+      allow get: if isValidId(zoneId);
+      allow list: if true;
+      allow create, update: if isValidId(zoneId) && isAdmin() && isValidErosionZone(incoming());
+      allow delete: if isValidId(zoneId) && isAdmin();
+    }
+
+    // 5. Citizen Registrations (Strict PII Isolation: Helper/Owner or Admin only)
+    match /citizen_registrations/{citizenId} {
+      allow get: if isValidId(citizenId) && isVerifiedUser() && (
+        existing().uid == request.auth.uid || isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        resource.data.uid == request.auth.uid || isAdmin()
+      );
+      allow create: if isValidId(citizenId)
+        && isVerifiedUser()
+        && isValidCitizenRegistration(incoming())
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/erosion_zones/$(incoming().zoneId))
+        && (
+          (incoming().uid == request.auth.uid && incoming().verificationStatus == 'pending')
+          || isAdmin()
+        );
+      allow update: if isValidId(citizenId)
+        && isVerifiedUser()
+        && isValidCitizenRegistration(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().uid == existing().uid
+        && (
+          isAdmin() ||
+          (
+            existing().uid == request.auth.uid
+            && existing().verificationStatus == 'pending'
+            && incoming().verificationStatus == 'pending'
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName', 'phoneNumber', 'nidNumber', 'occupation',
+              'district', 'unionName', 'householdSize', 'zoneId',
+              'registeredByName', 'relationshipNote', 'updatedAt'
+            ])
+          )
+        );
+      allow delete: if isValidId(citizenId) && isAdmin();
+    }
+
+    // 6. Donations (Public feed read, Guest or verified donor create, Admin allocate/deliver)
+    match /donations/{donationId} {
+      allow get: if isValidId(donationId);
+      allow list: if true;
+      allow create: if isValidId(donationId)
+        && isValidDonation(incoming())
+        && incoming().createdAt == request.time
+        && incoming().status == 'completed'
+        && (
+          (isVerifiedUser() && incoming().donorUid == request.auth.uid) ||
+          incoming().donorUid == 'guest'
+        );
+      allow update: if isValidId(donationId)
+        && isAdmin()
+        && isValidDonation(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().donorUid == existing().donorUid
+        && incoming().amountBdt == existing().amountBdt
+        && incoming().receiptRef == existing().receiptRef
+        && incoming().paymentSignature == existing().paymentSignature
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'allocationNote', 'updatedAt']);
+      allow delete: if isValidId(donationId) && isAdmin();
+    }
+
+    // 7. Impact Milestones (Public read, Admin write)
+    match /impact_milestones/{milestoneId} {
+      allow get: if isValidId(milestoneId);
+      allow list: if true;
+      allow create, update: if isValidId(milestoneId) && isAdmin() && isValidImpactMilestone(incoming());
+      allow delete: if isValidId(milestoneId) && isAdmin();
+    }
+
+    // 8. Community Events & Volunteer Subcollection
+    match /community_events/{eventId} {
+      allow get: if isValidId(eventId);
+      allow list: if true;
+      allow create: if isValidId(eventId)
+        && isAdmin()
+        && isValidCommunityEvent(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(eventId)
+        && isVerifiedUser()
+        && isValidCommunityEvent(incoming())
+        && incoming().createdAt == existing().createdAt
+        && (
+          isAdmin() ||
+          (
+            existing().status != 'completed'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['registeredCount'])
+            && incoming().registeredCount == existing().registeredCount + 1
+            && existsAfter(/databases/$(database)/documents/community_events/$(eventId)/volunteers/$(request.auth.uid))
+          )
+        );
+      allow delete: if isValidId(eventId) && isAdmin();
+
+      match /volunteers/{volunteerId} {
+        allow get: if isValidId(eventId) && isValidId(volunteerId) && isVerifiedUser() && (
+          volunteerId == request.auth.uid || isAdmin()
+        );
+        allow list: if isValidId(eventId) && isVerifiedUser() && (
+          resource.data.uid == request.auth.uid || isAdmin()
+        );
+        allow create: if isValidId(eventId)
+          && isValidId(volunteerId)
+          && isVerifiedUser()
+          && isValidEventVolunteer(incoming())
+          && exists(/databases/$(database)/documents/community_events/$(eventId))
+          && volunteerId == request.auth.uid
+          && incoming().uid == request.auth.uid
+          && incoming().eventId == eventId
+          && incoming().attendanceStatus == 'registered';
+        allow update: if isValidId(eventId)
+          && isValidId(volunteerId)
+          && isAdmin()
+          && isValidEventVolunteer(incoming())
+          && incoming().createdAt == existing().createdAt
+          && incoming().uid == existing().uid
+          && incoming().eventId == existing().eventId
+          && incoming().diff(existing()).affectedKeys().hasOnly(['attendanceStatus']);
+        allow delete: if isValidId(eventId) && isValidId(volunteerId) && isAdmin();
+      }
+    }
+
+    // 9. Alert Logs (Public safety advisories read, Admin create/delete)
+    match /alert_logs/{alertId} {
+      allow get: if isValidId(alertId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(alertId) && isValidAlertLog(incoming());
+      allow delete: if isAdmin() && isValidId(alertId);
+    }
+
+    // 10. Admin Registry
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isVerifiedUser() && (uid == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+      allow create, update, delete: if isValidId(uid)
+        && isVerifiedUser()
+        && request.auth.token.email == 'sudiptomondal708@gmail.com'
+        && (request.method == 'delete' || isValidAdminUser(incoming()));
+    }
+
+    // 11. Public Contact & River Situation Reports (No login required to submit; Admin-only read/manage)
+    match /situation_reports/{reportId} {
+      allow get: if isValidId(reportId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(reportId)
+        && isValidSituationReport(incoming())
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(reportId)
+        && isAdmin()
+        && isValidSituationReport(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isValidId(reportId) && isAdmin();
+    }
+
+    // 12. Daily River Condition Posts (Verified registered users submit as pending; Public reads approved only; Admin approves/rejects)
+    match /river_conditions/{postId} {
+      allow get: if isValidId(postId) && (
+        existing().status == 'approved' ||
+        (isVerifiedUser() && existing().authorUid == request.auth.uid) ||
+        isAdmin()
+      );
+      allow list: if resource.data.status == 'approved'
+        || (isVerifiedUser() && resource.data.authorUid == request.auth.uid)
+        || isAdmin();
+      allow create: if isValidId(postId)
+        && isVerifiedUser()
+        && isValidRiverCondition(incoming())
+        && incoming().authorUid == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(postId)
+        && isAdmin()
+        && isValidRiverCondition(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().authorUid == existing().authorUid
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isValidId(postId) && (
+        isAdmin() ||
+        (isVerifiedUser() && existing().authorUid == request.auth.uid)
+      );
+    }
+
+    // 13. Community Suggestions (Insert-only for public; strictly Admin-only read/review/delete)
+    match /community_suggestions/{suggestionId} {
+      allow get: if isValidId(suggestionId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(suggestionId)
+        && isValidCommunitySuggestion(incoming())
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time;
+      allow update: if isValidId(suggestionId)
+        && isAdmin()
+        && isValidCommunitySuggestion(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().name == existing().name
+        && incoming().location == existing().location
+        && incoming().idea == existing().idea
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isValidId(suggestionId) && isAdmin();
+    }
+  }
+}

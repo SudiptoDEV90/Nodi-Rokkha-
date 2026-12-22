@@ -1,0 +1,6 @@
+{
+  "name": "Nodi Rokkha",
+  "description": "AI-powered riverbank erosion early warning, SMS alert dispatch, NID citizen verification, volunteer mobilization, and real-time relief donation platform for Bangladesh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,323 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [7 0 R 9 0 R 11 0 R] /Count 3 >>
+endobj
+6 0 obj
+<< /Length 7807 >>
+stream
+q 0.75 w 0.055 0.353 0.427 rg 44.00 689.89 507.28 104.00 re f Q
+q 0.75 w 0.761 0.231 0.169 rg 44.00 789.89 507.28 4.00 re f Q
+BT /F2 7.60 Tf 0.820 0.910 0.930 rg 64.00 765.89 Td (SOFTWARE REQUIREMENTS SPECIFICATION  |  SYSTEM OVERVIEW) Tj ET
+BT /F2 24.00 Tf 1.000 1.000 1.000 rg 64.00 737.89 Td (Nodi Rokkha \(River Guard\)) Tj ET
+BT /F1 13.00 Tf 0.900 0.960 0.970 rg 64.00 718.89 Td (Functional Requirements Specification) Tj ET
+BT /F3 8.50 Tf 0.800 0.900 0.920 rg 64.00 702.89 Td (AI Riverbank Erosion Early Warning, Bangla SMS/IVR Dispatch & Humanitarian Relief Platform) Tj ET
+q 0.60 w 0.969 0.961 0.941 rg 0.855 0.843 0.824 RG 44.00 627.89 507.28 46.00 re B Q
+BT /F2 6.50 Tf 0.569 0.553 0.533 rg 55.00 656.89 Td (APPLICATION) Tj ET
+BT /F2 8.60 Tf 0.110 0.098 0.090 rg 55.00 640.89 Td (Nodi Rokkha Portal) Tj ET
+q 0.50 w 0.855 0.843 0.824 RG 170.82 635.89 m 170.82 665.89 l S Q
+BT /F2 6.50 Tf 0.569 0.553 0.533 rg 181.82 656.89 Td (FORECAST BASIS) Tj ET
+BT /F2 8.60 Tf 0.110 0.098 0.090 rg 181.82 640.89 Td (CEGIS 2026 & Sentinel-2) Tj ET
+q 0.50 w 0.855 0.843 0.824 RG 297.64 635.89 m 297.64 665.89 l S Q
+BT /F2 6.50 Tf 0.569 0.553 0.533 rg 308.64 656.89 Td (CORE AI / SMS) Tj ET
+BT /F2 8.60 Tf 0.110 0.098 0.090 rg 308.64 640.89 Td (Gemini + Twilio SMS/IVR) Tj ET
+q 0.50 w 0.855 0.843 0.824 RG 424.46 635.89 m 424.46 665.89 l S Q
+BT /F2 6.50 Tf 0.569 0.553 0.533 rg 435.46 656.89 Td (TOTAL MODULES) Tj ET
+BT /F2 8.60 Tf 0.110 0.098 0.090 rg 435.46 640.89 Td (9 Sections  |  34 Reqs) Tj ET
+BT /F1 9.20 Tf 0.341 0.325 0.306 rg 44.00 605.89 Td (This document specifies the functional requirements implemented in the Nodi Rokkha \(River Guard\) full-stack web) Tj ET
+BT /F1 9.20 Tf 0.341 0.325 0.306 rg 44.00 592.39 Td (application. The system connects satellite-based riverbank erosion monitoring and hybrid AI risk scoring with direct Bangla) Tj ET
+BT /F1 9.20 Tf 0.341 0.325 0.306 rg 44.00 578.89 Td (SMS/IVR early warning, community NID verification, transparent relief donations, volunteer coordination, and an open field) Tj ET
+BT /F1 9.20 Tf 0.341 0.325 0.306 rg 44.00 565.39 Td (reporting desk backed by a restricted Administrator CMS.) Tj ET
+q 0.75 w 0.055 0.353 0.427 rg 44.00 516.89 3.80 19.00 re f Q
+BT /F2 11.00 Tf 0.110 0.098 0.090 rg 55.00 526.89 Td (1.  Public Riverbank Erosion Observatory & AI Analysis) Tj ET
+BT /F3 7.60 Tf 0.341 0.325 0.306 rg 55.00 516.89 Td (Public map, ground telemetry, satellite tracking, and conversational risk inquiry.) Tj ET
+q 0.70 w 0.855 0.843 0.824 RG 44.00 511.89 m 551.28 511.89 l S Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 493.39 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 497.29 Td (FR-1.1) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 497.29 Td (Interactive Erosion Map) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 485.69 Td (Display tracked erosion corridors across Bangladesh \(Jamuna, Padma, Meghna, Teesta, etc.\) on an interactive) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 474.89 Td (Leaflet map with basin filtering and clickable zone selection.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 426.69 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 451.79 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 455.69 Td (FR-1.2) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 455.69 Td (Corridor Dossier View) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 444.09 Td (Show location details \(upazila, district, coordinates\), timeframe, Sentinel-2 satellite pass date, ground condition) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 433.29 Td (summary, threatened hectares, affected families, and critical infrastructure notes.) Tj ET
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 410.19 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 414.09 Td (FR-1.3) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 414.09 Td (Hybrid Risk Scoring) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 402.49 Td (Display the Physical Score, ML Risk Layer, Hybrid Final Score \(out of 100\), and a Safety Override indicator) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 391.69 Td (whenever severe physical riverbank retreat is detected.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 343.49 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 368.59 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 372.49 Td (FR-1.4) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 372.49 Td (AI Observatory Inquiry) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 360.89 Td (Allow visitors to ask natural-language questions about erosion sites, CEGIS 2026 forecasts, and preparedness) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 350.09 Td (guidance via the integrated Gemini AI analyst.) Tj ET
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 326.99 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 330.89 Td (FR-1.5) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 330.89 Td (Recent SMS Advisory Feed) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 319.29 Td (Display a public log of recently dispatched Bangla early-warning advisories, recipient counts, and severity levels.) Tj ET
+q 0.75 w 0.055 0.353 0.427 rg 44.00 275.69 3.80 19.00 re f Q
+BT /F2 11.00 Tf 0.110 0.098 0.090 rg 55.00 285.69 Td (2.  User Authentication, Accounts & Volunteer Registration) Tj ET
+BT /F3 7.60 Tf 0.341 0.325 0.306 rg 55.00 275.69 Td (Separate public sign-in, multi-provider authentication, and regional volunteer onboarding.) Tj ET
+q 0.70 w 0.855 0.843 0.824 RG 44.00 270.69 m 551.28 270.69 l S Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 252.19 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 256.09 Td (FR-2.1) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 256.09 Td (Multi-Provider Authentication) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 244.49 Td (Support separate Login and Register flows using Google, Apple, or any Email/Password account.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 196.29 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 221.39 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 225.29 Td (FR-2.2) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 225.29 Td (Email Verification & Password Reset) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 213.69 Td (Send email verification links upon email sign-up, allow resending and refreshing verification status, and provide) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 202.89 Td (password reset emails.) Tj ET
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 179.79 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 183.69 Td (FR-2.3) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 183.69 Td (Regional Volunteer Application) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 172.09 Td (Allow users during registration \(or profile update\) to opt in as a volunteer for their Division and District, choose a) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 161.29 Td (preferred volunteer role, and optionally submit their NID for faster approval.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 123.89 507.28 29.80 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 138.19 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 142.09 Td (FR-2.4) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 142.09 Td (Role Separation) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 130.49 Td (Restrict public users and volunteers from accessing the Admin CMS console.) Tj ET
+q 0.60 w 0.855 0.843 0.824 RG 44.00 34.00 m 551.28 34.00 l S Q
+BT /F1 7.40 Tf 0.569 0.553 0.533 rg 44.00 21.00 Td (Nodi Rokkha \(River Guard\) - Functional Requirements Specification) Tj ET
+BT /F2 7.40 Tf 0.341 0.325 0.306 rg 511.73 21.00 Td (Page 1 of 3) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 8020 >>
+stream
+q 0.60 w 0.855 0.843 0.824 RG 44.00 809.89 m 551.28 809.89 l S Q
+BT /F2 7.40 Tf 0.055 0.353 0.427 rg 44.00 815.89 Td (NODI ROKKHA) Tj ET
+BT /F1 7.40 Tf 0.569 0.553 0.533 rg 425.02 815.89 Td (Functional Requirements Specification) Tj ET
+q 0.75 w 0.055 0.353 0.427 rg 44.00 774.89 3.80 19.00 re f Q
+BT /F2 11.00 Tf 0.110 0.098 0.090 rg 55.00 784.89 Td (3.  Multi-Person Riverside Resident Registry \(NID Verification\)) Tj ET
+BT /F3 7.60 Tf 0.341 0.325 0.306 rg 55.00 774.89 Td (Batch enrollment so volunteers and helpers can register villagers without email or internet.) Tj ET
+q 0.70 w 0.855 0.843 0.824 RG 44.00 769.89 m 551.28 769.89 l S Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 751.39 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 755.29 Td (FR-3.1) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 755.29 Td (Batch Resident Entry) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 743.69 Td (Allow logged-in portal helpers and volunteers to register one or multiple riverside residents who lack email or internet) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 732.89 Td (access in a single batch submission.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 684.69 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 709.79 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 713.69 Td (FR-3.2) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 713.69 Td (Resident Data & Validation) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 702.09 Td (Collect alert zone, full name, Bangladesh phone number, 10-17 digit NID number, occupation, district, union/char) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 691.29 Td (village, household size, and helper relationship with input validation.) Tj ET
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 668.19 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 672.09 Td (FR-3.3) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 672.09 Td (Submission Tracking) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 660.49 Td (Show logged-in helpers the list of residents they registered with masked NIDs, approval status \(pending, approved,) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 649.69 Td (rejected\), and admin reviewer notes.) Tj ET
+q 0.75 w 0.055 0.353 0.427 rg 44.00 606.09 3.80 19.00 re f Q
+BT /F2 11.00 Tf 0.110 0.098 0.090 rg 55.00 616.09 Td (4.  Notifications System) Tj ET
+BT /F3 7.60 Tf 0.341 0.325 0.306 rg 55.00 606.09 Td (Dedicated notification bell decoupled from authentication menus.) Tj ET
+q 0.70 w 0.855 0.843 0.824 RG 44.00 601.09 m 551.28 601.09 l S Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 582.59 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 586.49 Td (FR-4.1) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 586.49 Td (Dedicated Notification Bell) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 574.89 Td (Provide a standalone header bell icon showing an unread count badge and opening a notifications modal on desktop) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 564.09 Td (or slide-up bottom sheet on mobile.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 515.89 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 540.99 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 544.89 Td (FR-4.2) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 544.89 Td (Portal Alerts) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 533.29 Td (Deliver in-portal notifications when an administrator approves or declines a volunteer application or a resident NID) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 522.49 Td (registration, with individual and "Mark all as read" controls.) Tj ET
+q 0.75 w 0.055 0.353 0.427 rg 44.00 478.89 3.80 19.00 re f Q
+BT /F2 11.00 Tf 0.110 0.098 0.090 rg 55.00 488.89 Td (5.  Relief Donations & Real-Time Impact Tracking) Tj ET
+BT /F3 7.60 Tf 0.341 0.325 0.306 rg 55.00 478.89 Td (Verified contributions, HMAC-signed receipts, and live disbursement transparency.) Tj ET
+q 0.70 w 0.855 0.843 0.824 RG 44.00 473.89 m 551.28 473.89 l S Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 455.39 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 459.29 Td (FR-5.1) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 459.29 Td (Donation Checkout) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 447.69 Td (Allow authenticated users to pledge relief funds via bKash, Nagad, Card, or Bank with preset or custom BDT) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 436.89 Td (amounts, relief category, target district, and optional public display name.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 388.69 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 413.79 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 417.69 Td (FR-5.2) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 417.69 Td (Two-Step Verified Receipt) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 406.09 Td (Create a server-side checkout session, verify the transaction reference or last 4 digits, record the donation in) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 395.29 Td (Firestore, and issue an HMAC-signed receipt reference.) Tj ET
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 372.19 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 376.09 Td (FR-5.3) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 376.09 Td (Live KPIs & Progress Bar) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 364.49 Td (Display real-time totals for online contributions, ground relief disbursed, families assisted, and progress toward the) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 353.69 Td (CMS fundraising goal.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 305.49 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 330.59 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 334.49 Td (FR-5.4) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 334.49 Td (Transparency Ledger & Milestones) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 322.89 Td (Show field-verified impact milestones and a live donation allocation ledger tracking status \(completed, allocated,) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 312.09 Td (delivered\) and admin allocation notes.) Tj ET
+q 0.75 w 0.055 0.353 0.427 rg 44.00 268.49 3.80 19.00 re f Q
+BT /F2 11.00 Tf 0.110 0.098 0.090 rg 55.00 278.49 Td (6.  Community Volunteer Events) Tj ET
+BT /F3 7.60 Tf 0.341 0.325 0.306 rg 55.00 268.49 Td (Organizing embankment defense, evacuation drills, and local relief mobilization.) Tj ET
+q 0.70 w 0.855 0.843 0.824 RG 44.00 263.49 m 551.28 263.49 l S Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 244.99 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 248.89 Td (FR-6.1) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 248.89 Td (Event Listing) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 237.29 Td (Display upcoming, ongoing, and completed community preparedness events \(sandbagging, evacuation drills, relief) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 226.49 Td (camps, awareness\) with location, date, description, and capacity bar.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 178.29 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 203.39 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 207.29 Td (FR-6.2) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 207.29 Td (Event Sign-Up) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 195.69 Td (Allow authenticated users to enroll in open events by submitting their name, phone number, and preferred role,) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 184.89 Td (automatically disabling sign-up when full or completed.) Tj ET
+q 0.60 w 0.855 0.843 0.824 RG 44.00 34.00 m 551.28 34.00 l S Q
+BT /F1 7.40 Tf 0.569 0.553 0.533 rg 44.00 21.00 Td (Nodi Rokkha \(River Guard\) - Functional Requirements Specification) Tj ET
+BT /F2 7.40 Tf 0.341 0.325 0.306 rg 511.73 21.00 Td (Page 2 of 3) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 9381 >>
+stream
+q 0.60 w 0.855 0.843 0.824 RG 44.00 809.89 m 551.28 809.89 l S Q
+BT /F2 7.40 Tf 0.055 0.353 0.427 rg 44.00 815.89 Td (NODI ROKKHA) Tj ET
+BT /F1 7.40 Tf 0.569 0.553 0.533 rg 425.02 815.89 Td (Functional Requirements Specification) Tj ET
+q 0.75 w 0.055 0.353 0.427 rg 44.00 774.89 3.80 19.00 re f Q
+BT /F2 11.00 Tf 0.110 0.098 0.090 rg 55.00 784.89 Td (7.  Public Contact & River Situation Reports \(No Login Required\)) Tj ET
+BT /F3 7.60 Tf 0.341 0.325 0.306 rg 55.00 774.89 Td (Open ground reporting desk allowing anyone to message coordinators and send photos.) Tj ET
+q 0.70 w 0.855 0.843 0.824 RG 44.00 769.89 m 551.28 769.89 l S Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 751.39 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 755.29 Td (FR-7.1) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 755.29 Td (Open Reporting Form) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 743.69 Td (Allow anyone to submit river situation updates \(name, contact, district, river, village/landmark, situation category,) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 732.89 Td (urgency level, and description\) without creating an account or logging in.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 684.69 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 709.79 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 713.69 Td (FR-7.2) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 713.69 Td (Multi-Photo Attachment) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 702.09 Td (Support uploading up to 3 compressed river situation photos \(JPG, PNG, or WebP; up to 2 MB each server-side\)) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 691.29 Td (with client-side preview and removal.) Tj ET
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 668.19 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 672.09 Td (FR-7.3) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 672.09 Td (Submission Confirmation) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 660.49 Td (Return a unique reference ID upon successful submission and display the 24/7 emergency hotline.) Tj ET
+q 0.75 w 0.055 0.353 0.427 rg 44.00 616.89 3.80 19.00 re f Q
+BT /F2 11.00 Tf 0.110 0.098 0.090 rg 55.00 626.89 Td (8.  Dedicated Admin CMS & Operations Control Center) Tj ET
+BT /F3 7.60 Tf 0.341 0.325 0.306 rg 55.00 616.89 Td (Restricted administrator console accessible exclusively through the header Shield icon.) Tj ET
+q 0.70 w 0.855 0.843 0.824 RG 44.00 611.89 m 551.28 611.89 l S Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 593.39 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 597.29 Td (FR-8.1) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 597.29 Td (Separate Admin Access Gate) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 585.69 Td (Place a dedicated Shield icon in the header exclusively for authorized administrator CMS login) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 574.89 Td (\(sudiptomondal708@gmail.com\).) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 526.69 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 551.79 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 555.69 Td (FR-8.2) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 555.69 Td (Baseline Database Initialization) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 544.09 Td (Allow the admin to seed CEGIS 2026 baseline erosion zones, site configuration, impact milestones, and community) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 533.29 Td (events into Firestore.) Tj ET
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 510.19 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 514.09 Td (FR-8.3) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 514.09 Td (AI Early Warning & Bangla SMS/IVR Dispatch) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 502.49 Td (Select a corridor and optional occupation filters, generate a hybrid risk verdict plus editable Bangla SMS and IVR) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 491.69 Td (voice script via Gemini, broadcast SMS to matching admin-approved phones, view delivery receipts, and log the) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 480.89 Td (alert.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 432.69 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 457.79 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 461.69 Td (FR-8.4) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 461.69 Td (Citizen NID Verification Queue) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 450.09 Td (Filter, review, add reviewer notes, approve, reject, or delete resident registrations; add verified residents directly;) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 439.29 Td (automatically trigger helper notifications on review.) Tj ET
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 416.19 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 420.09 Td (FR-8.5) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 420.09 Td (Volunteer Application Approvals) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 408.49 Td (Review regional volunteer applicants, attach approval notes, approve or decline requests, and automatically notify) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 397.69 Td (applicants in the portal.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 349.49 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 374.59 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 378.49 Td (FR-8.6) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 378.49 Td (Field Situation Reports Triage) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 366.89 Td (View no-login citizen reports, inspect uploaded photos in a lightbox preview, add coordinator notes, update status) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 356.09 Td (\(new, reviewing, dispatched, resolved\), or delete reports.) Tj ET
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 332.99 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 336.89 Td (FR-8.7) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 336.89 Td (Erosion Zones Management \(CRUD\)) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 325.29 Td (Create, edit, and delete erosion corridors, physical/ML/hybrid scores, coordinates, affected counts, and safety) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 314.49 Td (override toggles.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 266.29 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 291.39 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 295.29 Td (FR-8.8) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 295.29 Td (Live Site CMS \(No-Code Editing\)) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 283.69 Td (Update portal name, emergency hotline, hero headline/subheadline, mission statement, fundraising goal, and top) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 272.89 Td (priority alert banner text/visibility live.) Tj ET
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 249.79 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 253.69 Td (FR-8.9) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 253.69 Td (Donations, Milestones & Events Management) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 242.09 Td (Update donation allocation statuses/notes, publish or delete impact milestones, create or delete community events,) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 231.29 Td (inspect event volunteer rosters, and update volunteer attendance \(registered, checked_in, completed\).) Tj ET
+q 0.75 w 0.055 0.353 0.427 rg 44.00 187.69 3.80 19.00 re f Q
+BT /F2 11.00 Tf 0.110 0.098 0.090 rg 55.00 197.69 Td (9.  Mobile Responsiveness & Accessibility) Tj ET
+BT /F3 7.60 Tf 0.341 0.325 0.306 rg 55.00 187.69 Td (Smooth touch-first interface across phones, tablets, and desktop viewports.) Tj ET
+q 0.70 w 0.855 0.843 0.824 RG 44.00 182.69 m 551.28 182.69 l S Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 164.19 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 168.09 Td (FR-9.1) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 168.09 Td (Adaptive Navigation) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 156.49 Td (Provide a full horizontal navigation bar on desktop and a fixed bottom thumb-navigation bar \(Map, Register, Donate,) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 145.69 Td (Events, Report\) on mobile and tablet screens.) Tj ET
+q 0.75 w 0.969 0.961 0.941 rg 44.00 97.49 507.28 40.60 re f Q
+q 0.50 w 0.929 0.961 0.969 rg 0.760 0.860 0.890 RG 50.00 122.59 42.00 13.00 re B Q
+BT /F4 7.20 Tf 0.055 0.353 0.427 rg 55.00 126.49 Td (FR-9.2) Tj ET
+BT /F2 8.85 Tf 0.110 0.098 0.090 rg 108.00 126.49 Td (Mobile-Friendly Data & Modals) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 114.89 Td (Render tables as tap-friendly card lists on narrow screens, display auth/notifications/volunteer dialogs as slide-up) Tj ET
+BT /F1 8.45 Tf 0.341 0.325 0.306 rg 108.00 104.09 Td (bottom sheets, and use scrollable tab bars in the Admin CMS.) Tj ET
+q 0.60 w 0.855 0.843 0.824 RG 44.00 34.00 m 551.28 34.00 l S Q
+BT /F1 7.40 Tf 0.569 0.553 0.533 rg 44.00 21.00 Td (Nodi Rokkha \(River Guard\) - Functional Requirements Specification) Tj ET
+BT /F2 7.40 Tf 0.341 0.325 0.306 rg 511.73 21.00 Td (Page 3 of 3) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R /F4 4 0 R >> >> /Contents 10 0 R >>
+endobj
+12 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+13 0 obj
+<< /Title (Nodi Rokkha - Functional Requirements Specification) /Author (Nodi Rokkha Project) /Subject (Functional Requirements for AI Riverbank Erosion Early Warning Portal) >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000000319 00000 n 
+0000000419 00000 n 
+0000000489 00000 n 
+0000008348 00000 n 
+0000008510 00000 n 
+0000016582 00000 n 
+0000016744 00000 n 
+0000026178 00000 n 
+0000026342 00000 n 
+0000026392 00000 n 
+trailer
+<< /Size 14 /Root 12 0 R /Info 13 0 R >>
+startxref
+26586
+%%EOF

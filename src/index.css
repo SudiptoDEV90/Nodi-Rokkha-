@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-bengali: "Noto Sans Bengali", "Plus Jakarta Sans", sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f7f5f0;
+    color: #111b1e;
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, select, input, textarea {
+    touch-action: manipulation;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-bengali {
+  font-family: var(--font-bengali);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html.lang-bn {
+  --font-display: "Noto Sans Bengali", "Fraunces", sans-serif;
+  --font-sans: "Noto Sans Bengali", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font-sans);
+}
+
+html.lang-bn h1,
+html.lang-bn h2,
+html.lang-bn .font-display {
+  font-family: var(--font-display);
+  line-height: 1.28;
+}
