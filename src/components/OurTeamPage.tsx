@@ -55,7 +55,7 @@ function MemberAvatar({ member }: { member: TeamMember }) {
 
 export function OurTeamPage({ onBackToPortal }: OurTeamPageProps) {
   return (
-    <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 sm:py-14 space-y-8 sm:space-y-10">
+    <section className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 space-y-8 sm:space-y-10">
       <div className="space-y-4 pb-6 border-b border-stone-200">
         <button
           type="button"

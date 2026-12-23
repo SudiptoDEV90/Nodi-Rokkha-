@@ -78,7 +78,7 @@ export function VolunteerEventsSection({
   };
 
   return (
-    <section id="volunteers" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-stone-200">
+    <section id="volunteers" className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 border-t border-stone-200">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center pb-8 sm:pb-10 border-b border-stone-200">
         <div className="lg:col-span-7 space-y-3">
           <p className="text-xs font-medium tracking-wide text-stone-500">

@@ -285,7 +285,7 @@ export function RiverConditionSection({
   return (
     <section
       id="river-condition"
-      className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-stone-200 scroll-mt-20"
+      className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 border-t border-stone-200 scroll-mt-20"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 sm:mb-8">
         <div className="space-y-2 max-w-2xl">

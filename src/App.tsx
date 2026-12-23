@@ -9,10 +9,12 @@ import {
   Globe,
   HeartHandshake,
   MapPin,
+  Menu,
   MessageSquarePlus,
   Shield,
   UserPlus,
   Waves,
+  X,
 } from 'lucide-react';
 import { useLanguage } from './context/LanguageContext';
 import {
@@ -107,6 +109,7 @@ export default function App() {
   const [authReady, setAuthReady] = useState(false);
   const [viewMode, setViewMode] = useState<'portal' | 'register' | 'prevention' | 'team' | 'admin'>('portal');
   const [aboutMenuOpen, setAboutMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const aboutMenuRef = useRef<HTMLDivElement | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
 
@@ -194,14 +197,17 @@ export default function App() {
   }, [authReady, user?.uid, user?.emailVerified]);
 
   useEffect(() => {
-    if (!aboutMenuOpen) return;
+    if (!aboutMenuOpen && !mobileMenuOpen) return;
     const handleOutside = (event: MouseEvent) => {
-      if (aboutMenuRef.current && !aboutMenuRef.current.contains(event.target as Node)) {
+      if (aboutMenuOpen && aboutMenuRef.current && !aboutMenuRef.current.contains(event.target as Node)) {
         setAboutMenuOpen(false);
       }
     };
     const handleKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setAboutMenuOpen(false);
+      if (event.key === 'Escape') {
+        setAboutMenuOpen(false);
+        setMobileMenuOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleOutside);
     document.addEventListener('keydown', handleKey);
@@ -209,7 +215,7 @@ export default function App() {
       document.removeEventListener('mousedown', handleOutside);
       document.removeEventListener('keydown', handleKey);
     };
-  }, [aboutMenuOpen]);
+  }, [aboutMenuOpen, mobileMenuOpen]);
 
   const handleGoogleSignIn = async (): Promise<User | null> => {
     setAuthError(null);
@@ -312,12 +318,14 @@ export default function App() {
 
   const openDedicatedPage = (mode: 'register' | 'prevention' | 'team') => {
     setAboutMenuOpen(false);
+    setMobileMenuOpen(false);
     setViewMode(mode);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const navigateToSection = (sectionId: string) => {
     setAboutMenuOpen(false);
+    setMobileMenuOpen(false);
     setViewMode('portal');
     setTimeout(() => {
       const el = document.getElementById(sectionId);
@@ -330,26 +338,30 @@ export default function App() {
       {showIntro && <LogoIntroSplash onComplete={handleIntroComplete} />}
       <div className="min-h-screen flex flex-col bg-[#f7f5f0] text-stone-900 pb-20 lg:pb-0">
         {/* Top Bar */}
-        <header className="sticky top-0 z-40 bg-[#f7f5f0]/95 backdrop-blur-sm border-b border-stone-200">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-6">
+        <header className="sticky top-0 z-40 w-full bg-[#f7f5f0]/95 backdrop-blur-sm border-b border-stone-200">
+          <div className="w-full max-w-[1520px] mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
             <a
               href="#top"
               onClick={(e) => {
                 e.preventDefault();
+                setMobileMenuOpen(false);
                 setViewMode('portal');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex items-center gap-2 font-display text-lg sm:text-xl font-semibold tracking-tight text-stone-900 whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 sm:gap-2 font-display text-[15px] sm:text-lg xl:text-xl font-semibold tracking-tight text-stone-900 whitespace-nowrap min-w-0 shrink"
             >
               <img
                 src="/assets/logo/nodi_icon_tight.png"
                 alt="Nodi Rokkha logo"
-                className="h-8 sm:h-9 w-auto object-contain shrink-0"
+                className="h-7 sm:h-8 lg:h-9 w-auto object-contain shrink-0"
               />
-              <span>{siteConfig.siteName}</span>
+              <span className="truncate">{siteConfig.siteName}</span>
             </a>
 
-            <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 text-[13px] xl:text-sm font-medium text-stone-600">
+            <nav
+              aria-label="Primary navigation"
+              className="hidden xl:flex items-center gap-3 2xl:gap-5 text-[13px] 2xl:text-sm font-medium text-stone-600 min-w-0"
+            >
               <button
                 type="button"
                 onClick={() => navigateToSection('observatory')}
@@ -394,7 +406,8 @@ export default function App() {
                   viewMode === 'prevention' ? 'text-[#0e5a6d] font-semibold underline' : ''
                 }`}
               >
-                Prevention &amp; Solutions
+                <span className="2xl:hidden">Prevention</span>
+                <span className="hidden 2xl:inline">Prevention &amp; Solutions</span>
               </button>
               <button
                 type="button"
@@ -423,7 +436,7 @@ export default function App() {
                 {aboutMenuOpen && (
                   <div
                     role="menu"
-                    className="absolute right-0 mt-2 w-44 rounded-lg bg-white border border-stone-200 shadow-lg py-1 z-50"
+                    className="absolute right-0 mt-2 w-48 rounded-lg bg-white border border-stone-200 shadow-lg py-1 z-50"
                   >
                     <button
                       type="button"
@@ -435,53 +448,65 @@ export default function App() {
                     >
                       Our Team
                     </button>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => openDedicatedPage('prevention')}
+                      className={`2xl:hidden w-full text-left px-3.5 py-2 text-xs font-medium hover:bg-stone-100 transition-colors ${
+                        viewMode === 'prevention' ? 'text-[#0e5a6d] bg-[#0e5a6d]/5' : 'text-stone-700'
+                      }`}
+                    >
+                      Prevention &amp; Solutions
+                    </button>
                   </div>
                 )}
               </div>
             </nav>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-              {!authReady ? (
-                <span className="text-xs text-stone-400 whitespace-nowrap">Loading...</span>
-              ) : user ? (
-                <>
-                  {!isAdmin && (
+              <div className="hidden sm:flex items-center gap-1.5 sm:gap-2">
+                {!authReady ? (
+                  <span className="text-xs text-stone-400 whitespace-nowrap">Loading...</span>
+                ) : user ? (
+                  <>
+                    {!isAdmin && (
+                      <button
+                        type="button"
+                        onClick={() => openAuthModal('profile')}
+                        className="px-2.5 sm:px-3 py-2 min-h-[38px] text-xs font-medium text-stone-800 bg-white border border-stone-200 rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {portalProfile?.fullName?.split(' ')[0] ||
+                          user.displayName?.split(' ')[0] ||
+                          'Profile'}
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => openAuthModal('profile')}
-                      className="px-2.5 sm:px-3.5 py-2 min-h-[40px] text-xs font-medium text-stone-800 bg-white border border-stone-200 rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
+                      onClick={handleSignOut}
+                      className="px-2.5 sm:px-3 py-2 min-h-[38px] text-xs font-medium text-stone-700 bg-white border border-stone-200 rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
                     >
-                      {portalProfile?.fullName?.split(' ')[0] ||
-                        user.displayName?.split(' ')[0] ||
-                        'Profile'}
+                      Sign Out
                     </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={handleSignOut}
-                    className="px-2.5 sm:px-3.5 py-2 min-h-[40px] text-xs font-medium text-stone-700 bg-white border border-stone-200 rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    Sign Out
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => openAuthModal('login')}
-                    className="px-2.5 sm:px-3.5 py-2 min-h-[40px] text-xs font-medium text-stone-800 bg-white border border-stone-200 rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
-                  >
-                    Login
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openAuthModal('register')}
-                    className="px-2.5 sm:px-3.5 py-2 min-h-[40px] text-xs font-medium text-white bg-[#0e5a6d] rounded-lg hover:bg-[#0a4655] transition-colors whitespace-nowrap shrink-0"
-                  >
-                    Register
-                  </button>
-                </>
-              )}
+                  </>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => openAuthModal('login')}
+                      className="px-2.5 sm:px-3 py-2 min-h-[38px] text-xs font-medium text-stone-800 bg-white border border-stone-200 rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Login
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openAuthModal('register')}
+                      className="px-2.5 sm:px-3 py-2 min-h-[38px] text-xs font-medium text-white bg-[#0e5a6d] rounded-lg hover:bg-[#0a4655] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Register
+                    </button>
+                  </>
+                )}
+              </div>
 
               {/* Whole-Site English / Bangla Language Toggle */}
               <button
@@ -490,7 +515,7 @@ export default function App() {
                 onClick={toggleLanguage}
                 aria-label={language === 'en' ? 'Switch website language to Bangla' : 'Switch website language to English'}
                 title={language === 'en' ? 'বাংলায় দেখুন' : 'View in English'}
-                className={`px-2.5 min-h-[40px] flex items-center gap-1.5 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                className={`px-2 sm:px-2.5 min-h-[38px] flex items-center gap-1 sm:gap-1.5 rounded-lg border text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                   language === 'bn'
                     ? 'bg-[#0e5a6d] text-white border-[#0e5a6d]'
                     : 'bg-white text-stone-800 border-stone-200 hover:bg-stone-100'
@@ -506,7 +531,7 @@ export default function App() {
                 onClick={() => setNotificationsOpen(true)}
                 aria-label="View Notifications"
                 title="Notifications"
-                className="relative min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border bg-white text-stone-700 border-stone-200 hover:text-stone-900 hover:bg-stone-100 transition-colors shrink-0"
+                className="relative min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg border bg-white text-stone-700 border-stone-200 hover:text-stone-900 hover:bg-stone-100 transition-colors shrink-0"
               >
                 <Bell className="w-4 h-4" />
                 {unreadNotifications > 0 && (
@@ -516,52 +541,188 @@ export default function App() {
                 )}
               </button>
 
-              {/* Shield Icon exclusively for Admin CMS Login */}
+              {/* Shield Icon exclusively for Admin CMS Login — always visible on every screen size */}
               <button
                 type="button"
                 onClick={() => {
+                  setMobileMenuOpen(false);
                   setViewMode(viewMode === 'admin' ? 'portal' : 'admin');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 aria-label="Admin CMS Login"
                 title="Admin CMS Login"
-                className={`min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border transition-colors shrink-0 ${
+                className={`min-w-[38px] min-h-[38px] px-2 flex items-center justify-center gap-1.5 rounded-lg border transition-colors shrink-0 ${
                   viewMode === 'admin'
                     ? 'bg-[#0e5a6d] text-white border-[#0e5a6d]'
-                    : 'bg-white text-stone-600 border-stone-200 hover:text-stone-900 hover:bg-stone-100'
+                    : 'bg-white text-stone-700 border-stone-200 hover:text-stone-900 hover:bg-stone-100'
                 }`}
               >
-                <Shield className="w-4 h-4" />
+                <Shield className="w-4 h-4 shrink-0" />
+                <span className="hidden 2xl:inline text-xs font-semibold whitespace-nowrap">CMS</span>
+              </button>
+
+              {/* Mobile / Tablet / Compact Laptop Navigation Drawer Toggle */}
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
+                className="xl:hidden min-w-[38px] min-h-[38px] flex items-center justify-center rounded-lg border bg-white text-stone-700 border-stone-200 hover:text-stone-900 hover:bg-stone-100 transition-colors shrink-0"
+              >
+                {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
               </button>
             </div>
           </div>
-          {/* Mobile secondary quick links for dedicated pages */}
-          <div className="lg:hidden border-t border-stone-200/80 bg-[#f7f5f0]">
-            <div className="max-w-[1200px] mx-auto px-4 py-1.5 flex items-center gap-4 text-xs font-medium text-stone-600 overflow-x-auto no-scrollbar">
-              <button
-                type="button"
-                onClick={() => openDedicatedPage('prevention')}
-                className={`py-1 whitespace-nowrap shrink-0 ${
-                  viewMode === 'prevention' ? 'text-[#0e5a6d] font-semibold' : 'hover:text-stone-900'
-                }`}
-              >
-                Prevention &amp; Solutions
-              </button>
-              <button
-                type="button"
-                onClick={() => openDedicatedPage('team')}
-                className={`py-1 whitespace-nowrap shrink-0 ${
-                  viewMode === 'team' ? 'text-[#0e5a6d] font-semibold' : 'hover:text-stone-900'
-                }`}
-              >
-                Our Team
-              </button>
+
+          {/* Slide-down Responsive Navigation Drawer (Phones, Tablets & Compact Laptops < 1280px) */}
+          {mobileMenuOpen && (
+            <div className="xl:hidden border-t border-stone-200 bg-white shadow-lg">
+              <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 py-4 space-y-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm font-medium text-stone-700">
+                  <button
+                    type="button"
+                    onClick={() => navigateToSection('observatory')}
+                    className="text-left px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors"
+                  >
+                    Observatory
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openDedicatedPage('register')}
+                    className={`text-left px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors ${
+                      viewMode === 'register' ? 'text-[#0e5a6d] bg-[#0e5a6d]/5 font-semibold' : ''
+                    }`}
+                  >
+                    Register Residents
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigateToSection('donate')}
+                    className="text-left px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors"
+                  >
+                    Relief Fund
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigateToSection('volunteers')}
+                    className="text-left px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors"
+                  >
+                    Volunteers
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigateToSection('river-condition')}
+                    className="text-left px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors"
+                  >
+                    River Condition
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openDedicatedPage('prevention')}
+                    className={`text-left px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors ${
+                      viewMode === 'prevention' ? 'text-[#0e5a6d] bg-[#0e5a6d]/5 font-semibold' : ''
+                    }`}
+                  >
+                    Prevention &amp; Solutions
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigateToSection('contact')}
+                    className="text-left px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors"
+                  >
+                    Contact / Report
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openDedicatedPage('team')}
+                    className={`text-left px-3 py-2.5 rounded-lg hover:bg-stone-100 transition-colors ${
+                      viewMode === 'team' ? 'text-[#0e5a6d] bg-[#0e5a6d]/5 font-semibold' : ''
+                    }`}
+                  >
+                    Our Team
+                  </button>
+                </div>
+
+                <div className="pt-3 border-t border-stone-200 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex sm:hidden items-center gap-2 flex-1">
+                    {!authReady ? (
+                      <span className="text-xs text-stone-400">Loading...</span>
+                    ) : user ? (
+                      <>
+                        {!isAdmin && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setMobileMenuOpen(false);
+                              openAuthModal('profile');
+                            }}
+                            className="flex-1 px-3 py-2.5 text-xs font-medium text-stone-800 bg-white border border-stone-200 rounded-lg"
+                          >
+                            {portalProfile?.fullName?.split(' ')[0] ||
+                              user.displayName?.split(' ')[0] ||
+                              'Profile'}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMobileMenuOpen(false);
+                            handleSignOut();
+                          }}
+                          className="flex-1 px-3 py-2.5 text-xs font-medium text-stone-700 bg-white border border-stone-200 rounded-lg"
+                        >
+                          Sign Out
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMobileMenuOpen(false);
+                            openAuthModal('login');
+                          }}
+                          className="flex-1 px-3 py-2.5 text-xs font-medium text-stone-800 bg-white border border-stone-200 rounded-lg"
+                        >
+                          Login
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setMobileMenuOpen(false);
+                            openAuthModal('register');
+                          }}
+                          className="flex-1 px-3 py-2.5 text-xs font-medium text-white bg-[#0e5a6d] rounded-lg"
+                        >
+                          Register
+                        </button>
+                      </>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setViewMode(viewMode === 'admin' ? 'portal' : 'admin');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    className={`inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg border text-xs font-semibold transition-colors ${
+                      viewMode === 'admin'
+                        ? 'bg-[#0e5a6d] text-white border-[#0e5a6d]'
+                        : 'bg-stone-50 text-stone-800 border-stone-200 hover:bg-stone-100'
+                    }`}
+                  >
+                    <Shield className="w-4 h-4" />
+                    <span>Admin CMS</span>
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
+          )}
         </header>
 
         {authError && (
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-4">
+          <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 pt-4">
             <div className="p-3 rounded-lg bg-[#c23b2b]/8 border border-[#c23b2b]/25 text-xs text-[#8f2418]">
               {authError}
             </div>
@@ -626,12 +787,12 @@ export default function App() {
             {/* CMS Priority Alert Strip */}
             {siteConfig.alertBannerActive && siteConfig.alertBannerText && (
               <div className="bg-[#111b1e] text-stone-100 border-b border-stone-800">
-                <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-4 text-xs">
-                  <div className="flex items-center gap-2.5">
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                    <span>{siteConfig.alertBannerText}</span>
+                <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-4 text-xs">
+                  <div className="flex items-start sm:items-center gap-2">
+                    <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
+                    <span className="leading-snug">{siteConfig.alertBannerText}</span>
                   </div>
-                  <span className="hidden sm:inline font-mono tabular-nums text-stone-300 whitespace-nowrap shrink-0">
+                  <span className="font-mono tabular-nums text-stone-300 whitespace-nowrap shrink-0 pl-5 sm:pl-0">
                     Hotline: {siteConfig.emergencyHotline}
                   </span>
                 </div>
@@ -639,33 +800,33 @@ export default function App() {
             )}
 
             {/* Editorial Hero Section */}
-            <section className="max-w-[1200px] mx-auto px-4 sm:px-6 pt-6 sm:pt-12 pb-8 sm:pb-10">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+            <section className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 lg:pt-12 pb-8 sm:pb-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-stretch">
                 <div className="lg:col-span-6 flex flex-col justify-between gap-5 sm:gap-6 py-1 sm:py-2">
                   <div className="space-y-3 sm:space-y-4">
                     <p className="text-xs font-medium tracking-wide text-stone-500">
                       AI Riverbank Erosion Early Warning · Jamuna, Padma, Meghna &amp; Teesta
                     </p>
-                    <h1 className="font-display text-[1.85rem] sm:text-4xl lg:text-[2.75rem] leading-[1.14] font-semibold text-stone-900 tracking-tight text-balance">
+                    <h1 className="font-display text-[1.85rem] sm:text-4xl lg:text-[2.75rem] xl:text-5xl leading-[1.14] font-semibold text-stone-900 tracking-tight text-balance">
                       {siteConfig.heroHeadline}
                     </h1>
-                    <p className="text-sm sm:text-base text-stone-600 leading-relaxed max-w-xl">
+                    <p className="text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl">
                       {siteConfig.heroSubheadline}
                     </p>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+                  <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
                     <button
                       type="button"
                       onClick={() => openDedicatedPage('register')}
-                      className="w-full sm:w-auto px-5 py-3 min-h-[44px] text-sm font-medium text-white bg-[#0e5a6d] rounded-lg hover:bg-[#0a4655] transition-colors whitespace-nowrap text-center"
+                      className="w-full sm:w-auto px-5 py-3 min-h-[44px] text-sm font-medium text-white bg-[#0e5a6d] rounded-lg hover:bg-[#0a4655] transition-colors sm:whitespace-nowrap text-center"
                     >
                       Register Residents for SMS Alerts
                     </button>
                     <button
                       type="button"
                       onClick={() => navigateToSection('contact')}
-                      className="w-full sm:w-auto px-5 py-3 min-h-[44px] text-sm font-medium text-stone-800 bg-white border border-stone-200 rounded-lg hover:bg-stone-100 transition-colors whitespace-nowrap text-center"
+                      className="w-full sm:w-auto px-5 py-3 min-h-[44px] text-sm font-medium text-stone-800 bg-white border border-stone-200 rounded-lg hover:bg-stone-100 transition-colors sm:whitespace-nowrap text-center"
                     >
                       Report River Situation (No Login)
                     </button>
@@ -810,7 +971,7 @@ export default function App() {
 
         {/* Quiet Institutional Footer */}
         <footer className="border-t border-stone-200 bg-white mt-8 sm:mt-12">
-          <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-stone-500">
+          <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-stone-500">
             <div className="flex items-center gap-2.5">
               <img
                 src="/assets/logo/nodi_icon_tight.png"

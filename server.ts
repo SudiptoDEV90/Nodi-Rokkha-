@@ -1,7 +1,6 @@
 import './server/loadEnv.ts';
 import path from 'path';
 import express, { type NextFunction, type Request, type Response } from 'express';
-import { createServer as createViteServer } from 'vite';
 import { optionalAuth, requireAdmin, requireAuth, type AuthenticatedRequest } from './server/auth.ts';
 import { generateErosionEarlyWarning, queryObservatoryInsights } from './server/gemini.ts';
 import { translateBatchSchema, translateTextsToBangla } from './server/translate.ts';
@@ -57,7 +56,7 @@ import {
 
 async function startServer() {
   const app = express();
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
 
   // Hide Express fingerprint & trust single reverse proxy (Cloud Run) for accurate req.ip / HTTPS
   app.disable('x-powered-by');
@@ -840,6 +839,7 @@ async function startServer() {
 
   // Vite middleware (development) or static assets (production)
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true, hmr: false },
       appType: 'spa',

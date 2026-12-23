@@ -320,7 +320,7 @@ export function AdminCmsPanel({
   // Dedicated Admin CMS Login Gate (separated from public portal accounts)
   if (!user) {
     return (
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-20">
+      <section className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
         <div className="max-w-lg mx-auto bg-white border border-stone-200 rounded-xl p-6 sm:p-8 text-center space-y-4">
           <Shield className="w-9 h-9 text-[#0e5a6d] mx-auto" />
           <h2 className="font-display text-2xl font-semibold text-stone-900">
@@ -354,7 +354,7 @@ export function AdminCmsPanel({
 
   if (!isAdmin) {
     return (
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-12 sm:py-20">
+      <section className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
         <div className="max-w-lg mx-auto bg-white border border-stone-200 rounded-xl p-6 sm:p-8 text-center space-y-4">
           <Shield className="w-9 h-9 text-[#c23b2b] mx-auto" />
           <h2 className="font-display text-2xl font-semibold text-stone-900">
@@ -640,7 +640,7 @@ export function AdminCmsPanel({
       : citizens.filter((c) => c.verificationStatus === citizenFilter);
 
   return (
-    <section className="max-w-[1200px] mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-5 sm:space-y-6">
+    <section className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-5 sm:space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 sm:pb-6 border-b border-stone-200">
         <div>
           <button

@@ -161,7 +161,7 @@ export function DonationImpactSection({
   };
 
   return (
-    <section id="donate" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-stone-200">
+    <section id="donate" className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 border-t border-stone-200">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 sm:gap-6 pb-6 sm:pb-8 border-b border-stone-200">
         <div>
           <p className="text-xs font-medium tracking-wide text-stone-500 mb-1.5 sm:mb-2">

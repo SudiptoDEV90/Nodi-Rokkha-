@@ -180,7 +180,7 @@ export function ContactReportSection({ zones, emergencyHotline }: ContactReportS
   };
 
   return (
-    <section id="contact" className="max-w-[1200px] mx-auto px-4 sm:px-6 py-10 sm:py-16 border-t border-stone-200">
+    <section id="contact" className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 border-t border-stone-200">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-start">
         {/* Editorial Left Context */}
         <div className="lg:col-span-5 space-y-5">

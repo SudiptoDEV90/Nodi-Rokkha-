@@ -75,13 +75,13 @@ interface RateBucket {
 
 export class RateLimiter {
   private readonly buckets = new Map<string, RateBucket>();
+  private readonly windowMs: number;
+  private readonly maxRequests: number;
   private readonly maxKeys: number;
 
-  constructor(
-    private readonly windowMs: number,
-    private readonly maxRequests: number,
-    maxKeys = 5000,
-  ) {
+  constructor(windowMs: number, maxRequests: number, maxKeys = 5000) {
+    this.windowMs = windowMs;
+    this.maxRequests = maxRequests;
     this.maxKeys = maxKeys;
   }
 
